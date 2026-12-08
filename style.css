@@ -1,0 +1,112 @@
+body{
+    margin: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+.navbar {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    padding-left: 5%;
+    padding-right: 5%;
+    overflow: hidden;
+    border-bottom: 1px solid #e7e7e7;
+    display: flex;
+    align-items: center;
+}
+.navbar li.right-start {
+    margin-left: auto;
+}
+.navbar li a {
+    display: block;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    vertical-align: middle;
+}
+.navbar li a u{
+    font-weight: bold;
+}
+.navbar li a button {
+    background-color: #838383;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+.navbar li a:hover {
+    background-color: #f0f0f0;
+}
+.navbar li a:hover u {
+    color: #0a5f02;
+}
+.navbar li a:hover button {
+    background-color: #555;
+}
+
+.content {
+    padding: 20px;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+.search{
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: 100%;
+}
+
+.grid {
+    margin-top: 30px;
+    display: grid;
+    grid-gap: 15px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.card {
+    box-sizing: border-box;
+    border: 1px solid #333;
+    padding: 5px;
+    background: #fff;
+}
+
+.slika {
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+}
+.slika img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ime {
+    margin: 0 0 8px 0;
+    padding: 0 3px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.cena {
+    margin: 0 0 12px 0;
+    padding: 0 3px;
+    font-size: 14px;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 10px 0;
+    background: #fff;
+    color: #000;
+    border: 1px solid #333;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+.btn:last-child {
+    margin-bottom: 3px;
+}
+.btn:hover {
+    background-color: #f0f0f0;
+}
