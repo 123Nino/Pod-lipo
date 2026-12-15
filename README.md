@@ -1,4 +1,5 @@
-# Pod lipogit 
-test
-test2
-test3
+# Pod lipo
+
+Spletna trgovina z zeliščnimi izdelki (čaji, mazila, tinkture, olja, mila).
+
+Objavljena stran: https://123nino.github.io/Pod-lipo/
