@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podrobnosti</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <ul class="navbar">
+        <li></li>
+        <li><a href="index.html"><img src="logo.png" alt="Pod Lipo" class="logo"></a></li>
+        <li class="right-start"><a href="#izdelki"><u>Izdelki</u></a></li>
+        <li><a href="#kontact"><u>Kontact</u></a></li>
+        <li><a href="#jezik"><button>Jezik</button></a></li>
+        <li><a href="prijava.html"><button>Prijva</button></a></li>
+        <li><a href="#košarica"><button>Košarica</button></a></li>
+    </ul>
+    <div class="content">
+        <p><a style="color: rgb(63, 63, 63); " href="index.html">← Nazaj na izdelke</a></p>
+        <table style="width: 100%;">
+            <tr >
+                <td class="slikaTd" style="width: 40%;">
+                    <div class="slikaI">
+                        <img src="slike\Praznični_caj.jpg" alt="Praznični čaj">
+                    </div>
+                </td>
+                <td style="width: 60%;">
+                    <h1>Praznični čaj</h1>
+                    <p class="Cena">2,30€</p>
+                    <p class="opis"><b>Sestava:</b> Aroma, Cimet, Cvet hibiskusa, Cvet plavice, Jabolko, Nageljnova žbica, Pomarančna lupinica, Šipek</p>
+                    <p class="opis"><b>Uporaba:</b> Daste ga v vročo vodo in pustite za 10 minut.</p>
+                    <p class="opis"><b>Količina:</b> 50 g</p>
+                    <div class="kosarica-vrstica">
+                        <input type="number" id="kolicina" name="kolicina" min="1" value="1">
+                        <button class="btn">V košarico</button>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <br>
+        <br>
+        <div class="mnenja">
+            <h3>Ocene in mnenja</h3>
+            <div class="zvezde">
+                <img src="polna_zvezda.png" alt="Polna zvezda">
+                <img src="polna_zvezda.png" alt="Polna zvezda">
+                <img src="polna_zvezda.png" alt="Polna zvezda">
+                <img src="polna_zvezda.png" alt="Polna zvezda">
+                <img src="polna_zvezda.png" alt="Polna zvezda">
+                5/5 (1 ocene)
+            </div>
+            <br>
+            <div class="komentar">
+                <div class="komentar-glava">
+                    <b>Janez Novak</b>
+                    <div class="zvezde">
+                        <img src="polna_zvezda.png" alt="Polna zvezda">
+                        <img src="polna_zvezda.png" alt="Polna zvezda">
+                        <img src="polna_zvezda.png" alt="Polna zvezda">
+                        <img src="polna_zvezda.png" alt="Polna zvezda">
+                        <img src="polna_zvezda.png" alt="Polna zvezda">
+                    </div>
+                </div>
+                <p>Odličen čaj, zelo aromatičen in okusen.</p>
+            </div>
+            <form class="napisi-mnenje">
+                <h4>Napiši mnenje</h4>
+                <label for="ocena">Ocena</label>
+                <select id="ocena" name="ocena">
+                    <option value="5">5</option>
+                    <option value="4">4</option>
+                    <option value="3">3</option>
+                    <option value="2">2</option>
+                    <option value="1">1</option>
+                </select>
+                <label for="ime">Ime</label>
+                <input type="text" id="ime" name="ime" placeholder="Vnesite vaše ime">
+                <label for="mnenje">Mnenje</label>
+                <textarea id="mnenje" name="mnenje" rows="4" placeholder="Napišite svoje mnenje ..."></textarea>
+                <button type="submit" class="oddaj">Oddaj mnenje</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

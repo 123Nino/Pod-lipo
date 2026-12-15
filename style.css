@@ -1,0 +1,202 @@
+body{
+    margin: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+.navbar {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    padding-left: 15%;
+    padding-right: 15%;
+    overflow: hidden;
+    border-bottom: 1px solid #e7e7e7;
+    display: flex;
+    align-items: center;
+}
+.navbar li.right-start {
+    margin-left: auto;
+}
+.navbar li a {
+    display: block;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    vertical-align: middle;
+}
+.navbar li a u{
+    font-weight: bold;
+}
+.navbar li a button {
+    background-color: #838383;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+.navbar li a:hover {
+    background-color: #f0f0f0;
+}
+.navbar li a:hover u {
+    color: #0a5f02;
+}
+.navbar li a:hover button {
+    background-color: #555;
+}
+
+.content {
+    padding: 20px;
+    margin-left: 15%;
+    margin-right: 15%;
+}
+.search{
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: 100%;
+}
+
+.grid {
+    margin-top: 30px;
+    display: grid;
+    grid-gap: 15px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.card {
+    box-sizing: border-box;
+    border: 1px solid #333;
+    padding: 5px;
+    background: #fff;
+}
+
+.slika {
+    margin-bottom: 12px;
+}
+img{
+    border-radius: 10px;
+}
+.slika img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.slikaTd {
+    vertical-align: top;  /* image starts at the top of the row */
+}
+.slikaI {
+    margin-right: 10%;    /* gap between image and text */
+}
+.slikaI img {
+    display: block;
+    width: 100%;
+    height: auto;         /* full image, natural proportions; row grows to fit it */
+}
+.ime {
+    margin: 0 0 8px 0;
+    padding: 0 3px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.cena {
+    margin: 0 0 12px 0;
+    padding: 0 3px;
+    font-size: 14px;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 10px 0;
+    background: #fff;
+    color: #000;
+    border: 1px solid #333;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+.btn:last-child {
+    margin-bottom: 3px;
+}
+.kosarica-vrstica {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+}
+.kosarica-vrstica input {
+    width: 70px;
+}
+.kosarica-vrstica .btn {
+    margin-bottom: 0;
+}
+.btn:hover {
+    background-color: #f0f0f0;
+}
+
+.opis{
+    padding: 0px;
+    margin-bottom: 10px;
+    margin-top: 2px;
+}
+
+.mnenja{
+    border:#4d4d4d 1px solid;
+    padding: 10px;
+}
+
+.zvezde{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.zvezde img{
+    width: 20px;
+    height: 20px;
+}
+
+.komentar{
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.komentar-glava{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.napisi-mnenje{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+}
+.napisi-mnenje h4{
+    margin: 10px 0 4px 0;
+}
+.napisi-mnenje select{
+    width: 200px;
+    padding: 6px;
+    border: 1px solid #333;
+}
+.napisi-mnenje textarea{
+    width: 60%;
+    padding: 8px;
+    border: 1px solid #333;
+    font-family: inherit;
+    resize: vertical;
+}
+.oddaj{
+    margin-top: 8px;
+    padding: 10px 30px;
+    background: #000;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+.oddaj:hover{
+    background: #333;
+}
