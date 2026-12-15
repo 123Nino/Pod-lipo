@@ -1,0 +1,1 @@
+Make the table taller so the image will be shown in full, always use AskUserQuestion when requirements are ambiguous instead of guessing.

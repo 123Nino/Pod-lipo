@@ -7,8 +7,8 @@ body{
     list-style-type: none;
     margin: 0;
     padding: 0;
-    padding-left: 5%;
-    padding-right: 5%;
+    padding-left: 15%;
+    padding-right: 15%;
     overflow: hidden;
     border-bottom: 1px solid #e7e7e7;
     display: flex;
@@ -47,8 +47,8 @@ body{
 
 .content {
     padding: 20px;
-    margin-left: 5%;
-    margin-right: 5%;
+    margin-left: 15%;
+    margin-right: 15%;
 }
 .search{
     border: 1px solid #ccc;
@@ -71,8 +71,10 @@ body{
 }
 
 .slika {
-    border: 1px solid #ccc;
     margin-bottom: 12px;
+}
+img{
+    border-radius: 10px;
 }
 .slika img {
     display: block;
@@ -80,21 +82,15 @@ body{
     height: auto;
 }
 .slikaTd {
-    position: relative;   /* image box is positioned inside this cell */
+    vertical-align: top;  /* image starts at the top of the row */
 }
 .slikaI {
-    position: absolute;   /* stretch to fill the whole cell */
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 10%;           /* gap between image and text */
-    overflow: hidden;
+    margin-right: 10%;    /* gap between image and text */
 }
 .slikaI img {
     display: block;
     width: 100%;
-    height: 100%;         /* always as tall as the td */
-    object-fit: cover;    /* keep proportions, cut off sides that don't fit */
+    height: auto;         /* full image, natural proportions; row grows to fit it */
 }
 .ime {
     margin: 0 0 8px 0;
@@ -147,4 +143,60 @@ body{
 .mnenja{
     border:#4d4d4d 1px solid;
     padding: 10px;
+}
+
+.zvezde{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.zvezde img{
+    width: 20px;
+    height: 20px;
+}
+
+.komentar{
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.komentar-glava{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.napisi-mnenje{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+}
+.napisi-mnenje h4{
+    margin: 10px 0 4px 0;
+}
+.napisi-mnenje select{
+    width: 200px;
+    padding: 6px;
+    border: 1px solid #333;
+}
+.napisi-mnenje textarea{
+    width: 60%;
+    padding: 8px;
+    border: 1px solid #333;
+    font-family: inherit;
+    resize: vertical;
+}
+.oddaj{
+    margin-top: 8px;
+    padding: 10px 30px;
+    background: #000;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+.oddaj:hover{
+    background: #333;
 }
