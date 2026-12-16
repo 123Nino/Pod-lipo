@@ -1,30 +1,5 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[slovene]{babel}
-\usepackage{lmodern}
-\usepackage{geometry}
-\geometry{margin=2.5cm}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{caption}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{enumitem}
-\usepackage{microtype}
-\usepackage{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta}
-\usepackage{hyperref}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
-\setlength{\parskip}{0.55em}
-\setlength{\parindent}{0pt}
-\graphicspath{{slike/}}
-% babel (slovene) uporablja " kot bližnjico; v besedilu ga izklopimo
-\AtBeginDocument{\shorthandoff{"}}
-
-% kratka oznaka za imena datotek in map
-\newcommand{\dat}[1]{\texttt{#1}}
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
 
 \title{Pod lipo -- dokumentacija spletne strani}
 \author{Lana Tratnik \and Nino Kranjec Lončarič}
@@ -32,295 +7,105 @@
 
 \begin{document}
 
-\begin{titlepage}
-  \centering
-  \vspace*{2.5cm}
-  {\Large Projektna naloga\par}
-  \vspace{1.8cm}
-  {\huge\bfseries POD LIPO\par}
-  \vspace{0.5cm}
-  {\Large Spletna trgovina z zeliščnimi izdelki\par}
-  \vspace{0.3cm}
-  {\large Dokumentacija spletne strani\par}
-  \vspace{2.2cm}
-  {\large Člani skupine:\par}
-  \vspace{0.3cm}
-  {\large Lana Tratnik\\ Nino Kranjec Lončarič\par}
-  \vfill
-  {\large Objavljena stran: \url{https://123nino.github.io/Pod-lipo/}\par}
-  \vspace{0.2cm}
-  {\large Repozitorij: \url{https://github.com/123Nino/Pod-lipo}\par}
-  \vspace{1cm}
-  {\large December 2026\par}
-\end{titlepage}
+\renewcommand{\figurename}{Slika}
 
-\tableofcontents
-\newpage
+\maketitle
 
-% ---------------------------------------------------------------
 \section{Opis spletne strani}
 
-\textit{Pod lipo} je spletna trgovina z zeliščnimi izdelki, kot so čaji, mazila, tinkture, olja in mila. Obiskovalcu omogoča pregled ponudbe, ogled podrobnosti posameznega izdelka z oceno in mnenji drugih kupcev ter prijavo oziroma registracijo uporabniškega računa, v katerem so prikazana njegova naročila.
+Pod lipo je spletna trgovina z zeliščnimi čaji. Obiskovalec si lahko ogleda ponudbo čajev, prebere podrobnosti o čaju in mnenja drugih kupcev ter se prijavi ali registrira. Stran je narejena po žičnih modelih iz datoteke Wireframe.png in ima tri podstrani:
 
-Spletna stran je izdelana na podlagi žičnih modelov iz datoteke \dat{Wireframe.png} in funkcionalnih zahtev iz datoteke \dat{FUNKCIONALNOSTI.md}. Sestavljajo jo tri med seboj povezane podstrani:
-
-\begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{Izdelki} (\dat{index.html}) -- začetna stran s katalogom izdelkov in iskalnikom s filtri za kategorijo in namen izdelka;
-  \item \textbf{Podrobnosti izdelka} (\dat{podrobnosti.html}) -- slika, cena, sestava, način uporabe in količina izdelka, dodajanje v košarico ter ocene in mnenja kupcev z obrazcem za novo mnenje;
-  \item \textbf{Prijava} (\dat{prijava.html}) -- obrazec za prijavo, obrazec za registracijo novega računa in preglednica \textit{Moja naročila}.
+\begin{itemize}
+    \item \textbf{Izdelki} (index.html) -- začetna stran z iskalnikom in seznamom čajev,
+    \item \textbf{Podrobnosti} (podrobnosti.html) -- slika, cena, sestava in uporaba čaja ter ocene in mnenja,
+    \item \textbf{Prijava} (prijava.html) -- prijava, registracija in pregled naročil.
 \end{itemize}
 
-Žični modeli predvidevajo še strani \textit{Košarica}, \textit{Blagajna} in \textit{Administracija} (upravljanje izdelkov, zaloge in naročil). Te strani niso del trenutne različice, zato so gumbi, ki bodo vodili nanje, v navigaciji že prisotni, a še nimajo ciljne strani.
+Objavljena stran: \texttt{https://123nino.github.io/Pod-lipo/}
 
-Spletna stran je statična (brez strežniškega dela in podatkovne baze). Iskalnik, gumbi \textit{V košarico}, obrazec za mnenje ter obrazca za prijavo in registracijo so zato izdelani kot uporabniški vmesnik, ki vnesenih podatkov še ne obdeluje in ne shranjuje.
-
-Stran je objavljena na GitHub Pages na naslovu \url{https://123nino.github.io/Pod-lipo/}.
-
-% ---------------------------------------------------------------
 \section{Tehnični del}
 
 \subsection{Struktura projekta}
 
-Vse datoteke spletne strani so v korenu repozitorija, tako da jih GitHub Pages lahko objavi brez dodatne gradnje. Struktura repozitorija je naslednja:
-
-\begin{verbatim}
-Pod-lipo/
-|-- .github/
-|   `-- workflows/
-|       `-- deploy.yml
-|-- dokumentacija/
-|   |-- dokumentacija.tex
-|   `-- slike/   (index.png, podrobnosti.png,
-|                 prijava.png, registracija.png)
-|-- slike/
-|   `-- Praznični_caj.jpg
-|-- .gitignore
-|-- README.md
-|-- FUNKCIONALNOSTI.md
-|-- index.html
-|-- podrobnosti.html
-|-- prijava.html
-|-- style.css
-|-- polna_zvezda.png
-|-- Prazna_zvezda.png
-|-- pov_zvezde.png
-|-- Wireframe.png
-|-- zisha.png
-|-- pod_lipo.tex
-|-- Pod_lipo.pdf
-`-- ai_prompts.txt
-\end{verbatim}
-
-Namen posameznih map in datotek je opisan v tabeli~\ref{tab:struktura}.
-
-\begin{table}[H]
-  \centering
-  \small
-  \caption{Mape in datoteke v repozitoriju ter njihov namen.}
-  \label{tab:struktura}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}X@{}}
-    \toprule
-    \textbf{Datoteka ali mapa} & \textbf{Namen} \\
-    \midrule
-    \dat{index.html} & Začetna stran s katalogom izdelkov in iskalnikom. \\
-    \dat{podrobnosti.html} & Stran s podrobnostmi izdelka, ocenami in mnenji. \\
-    \dat{prijava.html} & Stran za prijavo, registracijo in pregled naročil. \\
-    \dat{style.css} & Skupna datoteka z oblikovanjem, ki jo uporabljajo vse tri strani. \\
-    \dat{slike/} & Fotografije izdelkov (\dat{Praznični\_caj.jpg}). \\
-    \dat{polna\_zvezda.png} & Ikona polne zvezde za prikaz ocene izdelka. \\
-    \dat{Prazna\_zvezda.png}, \dat{pov\_zvezde.png} & Ikoni prazne in polovične zvezde, pripravljeni za prikaz nižjih in necelih ocen. \\
-    \dat{.github/workflows/ deploy.yml} & GitHub Action, ki stran samodejno objavi na GitHub Pages. \\
-    \dat{.gitignore} & Seznam datotek, ki ne sodijo v repozitorij (pomožne datoteke LaTeX, sistemske datoteke, nastavitve urejevalnikov). \\
-    \dat{README.md} & Kratek opis projekta in povezava do objavljene strani. \\
-    \dat{FUNKCIONALNOSTI.md} & Seznam funkcionalnih zahtev (F01--F11) s prioritetami. \\
-    \dat{Wireframe.png} & Žični modeli strani, po katerih je izdelana spletna stran. \\
-    \dat{pod\_lipo.tex}, \dat{Pod\_lipo.pdf} & Predhodni dokument: pregled obstoječih rešitev (vir in prevedeni PDF). \\
-    \dat{zisha.png} & Posnetek zaslona obstoječe spletne trgovine s čaji, uporabljen kot referenca pri pregledu obstoječih rešitev. \\
-    \dat{ai\_prompts.txt} & Zapis pozivov, uporabljenih pri delu z orodji umetne inteligence. \\
-    \dat{dokumentacija/} & Ta dokument (\dat{dokumentacija.tex}) in posnetki zaslona v podmapi \dat{slike/}. \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-\subsection{Opis strani in njihova povezanost}
-
-\paragraph{Skupna glava in navigacija.} Vse tri strani imajo enako glavo, ki je izvedena kot neoštevilčen seznam z razredom \dat{navbar}. Na levi strani glave je logotip, ki je povezava na začetno stran \dat{index.html}. Na desni so povezavi \textit{Izdelki} in \textit{Kontakt} ter gumbi \textit{Jezik}, \textit{Prijava} in \textit{Košarica}. Gumb \textit{Prijava} vodi na \dat{prijava.html}. Povezave \textit{Izdelki}, \textit{Kontakt}, \textit{Jezik} in \textit{Košarica} so v trenutni različici sidra (\dat{\#izdelki}, \dat{\#kontact}, \dat{\#jezik}, \dat{\#košarica}) brez ciljne vsebine in so pripravljene za strani, ki še niso izdelane.
-
-\paragraph{Začetna stran (\dat{index.html}).} Pod naslovom \textit{Izdelki} je iskalna vrstica s poljem za iskalni pojem, spustnima seznamoma \textit{Kategorije} in \textit{Namen} ter gumbom \textit{Iskanje}. Sledi mreža kartic izdelkov, postavljena s CSS Grid. Vsaka kartica vsebuje sliko, ime in ceno izdelka ter gumba \textit{Podrobnosti} in \textit{V košarico}. Gumb \textit{Podrobnosti} pri izdelku \textit{Praznični čaj} z JavaScript ukazom \dat{document.location} odpre stran \dat{podrobnosti.html}. Ostale kartice so mesta za izdelke, ki bodo dodani v katalog.
-
-\paragraph{Podrobnosti izdelka (\dat{podrobnosti.html}).} Na vrhu je povezava \textit{$\leftarrow$ Nazaj na izdelke}, ki vodi na \dat{index.html}. Stran je razdeljena na dva stolpca: levo je slika izdelka, desno ime, cena, sestava, način uporabe, količina ter polje za število kosov z gumbom \textit{V košarico}. Spodaj je razdelek \textit{Ocene in mnenja} s povprečno oceno (prikazano z ikonami zvezd), obstoječimi mnenji in obrazcem \textit{Napiši mnenje} (ocena, ime, besedilo mnenja, gumb \textit{Oddaj mnenje}).
-
-\paragraph{Prijava (\dat{prijava.html}).} Stran vsebuje obrazec za prijavo (e-pošta, geslo) in obrazec za registracijo (ime in priimek, e-pošta, geslo). Hkrati je prikazan le eden izmed njiju; med njima preklaplja kratka JavaScript funkcija \dat{pokaziForm()}, ki jo sprožita gumba \textit{Registrirajte se} in \textit{Prijavite se}. Obrazca sta pripravljena za pošiljanje podatkov strežniški skripti \dat{prijava.php}, ki v tej različici še ne obstaja, zato prijava in registracija še ne delujeta. Pod obrazcema je preglednica \textit{Moja naročila} s številko, datumom, zneskom in statusom naročila.
-
-Povezave med stranmi prikazuje slika~\ref{fig:povezave}.
-
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[
-      stran/.style={draw, rounded corners, minimum width=3.6cm, minimum height=1.1cm, align=center, font=\small},
-      pov/.style={-{Stealth[length=2.5mm]}, thick},
-      oznaka/.style={font=\scriptsize, align=center}
-    ]
-    \node[stran] (index) at (0,0) {\textbf{Izdelki}\\\dat{index.html}};
-    \node[stran] (podr) at (-4,-3.4) {\textbf{Podrobnosti}\\\dat{podrobnosti.html}};
-    \node[stran] (prij) at (4,-3.4) {\textbf{Prijava}\\\dat{prijava.html}};
-
-    \draw[pov] (index) to[bend right=15] node[oznaka, above left] {gumb Podrobnosti} (podr);
-    \draw[pov] (podr) to[bend right=15] node[oznaka, below right] {Nazaj na izdelke,\\logotip} (index);
-    \draw[pov] (index) to[bend left=15] node[oznaka, above right] {gumb Prijava} (prij);
-    \draw[pov] (prij) to[bend left=15] node[oznaka, below left] {logotip} (index);
-    \draw[pov] (podr) -- node[oznaka, below] {gumb Prijava} (prij);
-  \end{tikzpicture}
-  \caption{Povezave med stranmi. Logotip in gumb \textit{Prijava} v glavi sta dostopna z vseh strani.}
-  \label{fig:povezave}
-\end{figure}
-
-\subsection{Oblikovanje}
-
-Oblikovanje vseh strani je v skupni datoteki \dat{style.css}, ki jo vsaka stran vključi z elementom \dat{<link rel="stylesheet" href="style.css">}. Pomembnejša pravila so:
-
-\begin{itemize}[leftmargin=1.2cm]
-  \item \dat{body} -- pisava Arial (oziroma Helvetica ali druga pisava brez serifov) in odstranjen privzeti rob;
-  \item \dat{.navbar} -- glava z navigacijo, postavljena s Flexbox; povezave so poravnane desno, gumbi so sivi (\dat{\#838383}) in se ob prehodu z miško potemnijo, povezave pa obarvajo zeleno (\dat{\#0a5f02});
-  \item \dat{.content} -- osrednji del strani z zamikom 15\,\% na levi in desni;
-  \item \dat{.search}, \dat{.grid}, \dat{.card}, \dat{.btn} -- iskalna vrstica in mreža kartic izdelkov, ki se s pravilom \dat{repeat(auto-fill, minmax(300px, 1fr))} prilagaja širini okna;
-  \item \dat{.mnenja}, \dat{.zvezde}, \dat{.komentar}, \dat{.napisi-mnenje}, \dat{.oddaj} -- razdelek z ocenami, mnenji in obrazcem za novo mnenje na strani s podrobnostmi.
+\begin{itemize}
+    \item \texttt{index.html}, \texttt{podrobnosti.html}, \texttt{prijava.html} -- strani spletne trgovine,
+    \item \texttt{style.css} -- oblikovanje, ki ga uporabljajo vse strani,
+    \item \texttt{slike/} -- slike čajev,
+    \item \texttt{polna\_zvezda.png}, \texttt{Prazna\_zvezda.png}, \texttt{pov\_zvezde.png} -- ikone zvezd za ocene,
+    \item \texttt{.github/workflows/deploy.yml} -- GitHub Action, ki stran objavi na GitHub Pages,
+    \item \texttt{.gitignore} -- datoteke, ki ne sodijo v repozitorij (pomožne datoteke LaTeX, sistemske datoteke, nastavitve urejevalnika),
+    \item \texttt{README.md} -- kratek opis projekta in povezava do objavljene strani,
+    \item \texttt{FUNKCIONALNOSTI.md} -- seznam funkcionalnosti trgovine,
+    \item \texttt{Wireframe.png} -- žični modeli strani,
+    \item \texttt{pod\_lipo.tex}, \texttt{Pod\_lipo.pdf}, \texttt{zisha.png} -- pregled obstoječih rešitev,
+    \item \texttt{ai\_prompts.txt} -- pozivi, uporabljeni pri delu z umetno inteligenco,
+    \item \texttt{dokumentacija/} -- ta dokumentacija in posnetki zaslona.
 \end{itemize}
 
-Stran \dat{prijava.html} ima poleg skupne datoteke še kratek notranji blok \dat{<style>} za obliko preglednice naročil.
+\subsection{Strani in povezave med njimi}
+
+Vse strani imajo enako navigacijsko vrstico. Klik na logotip vodi na začetno stran (index.html), gumb Prijava pa na stran prijava.html. Na začetni strani gumb Podrobnosti pri Prazničnem čaju odpre stran podrobnosti.html, od tam pa povezava Nazaj na izdelke vodi nazaj na začetno stran. Povezave Izdelki, Kontakt, Jezik in Košarica so pripravljene za strani, ki še niso narejene.
+
+Stran je objavljena na GitHub Pages. Ob vsakem pushu na vejo main, pri katerem se spremeni HTML datoteka, GitHub Action stran samodejno objavi.
 
 \subsection{Uporabljene tehnologije in orodja}
 
-\begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{HTML5} -- zgradba in vsebina strani;
-  \item \textbf{CSS3} (Flexbox, CSS Grid) -- oblikovanje in postavitev elementov;
-  \item \textbf{JavaScript} -- preklop med obrazcema za prijavo in registracijo ter odpiranje strani s podrobnostmi;
-  \item \textbf{Git} in \textbf{Git Bash} -- upravljanje različic; vse delo poteka prek ukazne vrstice;
-  \item \textbf{GitHub} -- oddaljeni repozitorij, veje članov skupine;
-  \item \textbf{GitHub Actions} -- samodejna objava strani ob spremembi HTML datotek;
-  \item \textbf{GitHub Pages} -- gostovanje objavljene spletne strani;
-  \item \textbf{LaTeX} -- priprava dokumentacije;
-  \item urejevalnik kode (npr. Visual Studio Code) in spletni brskalnik za preverjanje izgleda strani.
+\begin{itemize}
+    \item HTML in CSS -- vsebina in oblikovanje strani,
+    \item JavaScript -- preklop med prijavo in registracijo,
+    \item Git in Git Bash -- delo z repozitorijem (vsak član na svoji veji),
+    \item GitHub, GitHub Actions in GitHub Pages -- repozitorij in objava strani,
+    \item LaTeX -- dokumentacija.
 \end{itemize}
 
-\subsection{Delo z Gitom}
+\subsection{Prenos in zagon na svojem računalniku}
 
-Repozitorij ima glavno vejo \dat{main} in po eno vejo za vsakega člana skupine: \dat{LanaTratnik} in \dat{NinoKranjecLoncaric}. Vsak član je repozitorij kloniral na svoj računalnik, spremembe je potrjeval (\textit{commit}) na svoji veji in jih nato združil v vejo \dat{main}. Tipičen potek dela je:
+Repozitorij prenesemo z ukazom:
 
-\begin{verbatim}
-git checkout NinoKranjecLoncaric      # preklop na svojo vejo
-git add index.html style.css          # priprava sprememb
-git commit -m "Dodal podrobnosti.html in uredil CSS"
-git checkout main
-git pull                              # najnovejše stanje main
-git merge NinoKranjecLoncaric         # združitev svoje veje
-git push origin main NinoKranjecLoncaric
-\end{verbatim}
-
-Datoteka \dat{.gitignore} v korenu repozitorija izključi pomožne datoteke, ki nastanejo pri prevajanju dokumentov LaTeX (\dat{*.aux}, \dat{*.log}, \dat{*.toc}, \dat{*.synctex.gz} \dots), sistemske datoteke (\dat{Thumbs.db}, \dat{desktop.ini}, \dat{.DS\_Store}) ter nastavitve urejevalnikov (\dat{.vscode/}, \dat{.idea/}).
-
-\subsection{Samodejna objava na GitHub Pages}
-
-Za objavo skrbi GitHub Action v datoteki \dat{.github/workflows/deploy.yml}. Sproži se ob vsakem \textit{pushu} na vejo \dat{main}, pri katerem se spremeni katera koli datoteka HTML (\dat{"**.html"}), lahko pa ga zaženemo tudi ročno (\dat{workflow\_dispatch}). Delo je razdeljeno na dva koraka:
-
-\begin{enumerate}[leftmargin=1.2cm]
-  \item \textbf{build} -- prenese repozitorij (\dat{actions/checkout}), z ukazom \dat{rsync} skopira datoteke v mapo \dat{\_site} (brez map \dat{.git} in \dat{.github}) in jo naloži kot artefakt za GitHub Pages (\dat{actions/upload-pages-artifact});
-  \item \textbf{deploy} -- po uspešni gradnji artefakt objavi na GitHub Pages (\dat{actions/deploy-pages}).
-\end{enumerate}
-
-\begin{verbatim}
-on:
-  push:
-    branches:
-      - main
-    paths:
-      - "**.html"
-  workflow_dispatch:
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          mkdir _site
-          rsync -av --exclude=".git" --exclude=".github" \
-                --exclude="_site" ./ _site/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: "_site"
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-    steps:
-      - uses: actions/deploy-pages@v4
-\end{verbatim}
-
-Da akcija lahko objavlja, mora biti v nastavitvah repozitorija (\textit{Settings~$\rightarrow$ Pages~$\rightarrow$ Source}) izbrana možnost \textit{GitHub Actions}. Potek in uspešnost objave sta vidna na zavihku \textit{Actions} v repozitoriju; nekaj trenutkov po uspešnem zagonu je sprememba vidna na objavljeni strani.
-
-\subsection{Prenos projekta in odpiranje strani na lastnem računalniku}
-
-\begin{enumerate}[leftmargin=1.2cm]
-  \item Namestimo Git (\url{https://git-scm.com/}) in odpremo Git Bash ali terminal.
-  \item Repozitorij kloniramo in se premaknemo v njegovo mapo:
 \begin{verbatim}
 git clone https://github.com/123Nino/Pod-lipo.git
-cd Pod-lipo
 \end{verbatim}
-  \item Datoteko \dat{index.html} odpremo v spletnem brskalniku -- z dvojnim klikom v raziskovalcu ali z ukazom \dat{start index.html} (Windows), \dat{open index.html} (macOS) oziroma \dat{xdg-open index.html} (Linux). Ker je stran statična, strežnik ni potreben.
-  \item Po želji stran zaženemo na lokalnem strežniku, npr. z ukazom \dat{python -m http.server 8000}, in jo odpremo na naslovu \url{http://localhost:8000}.
-\end{enumerate}
 
-Dokumentacijo prevedemo v mapi \dat{dokumentacija} z ukazom \dat{pdflatex dokumentacija.tex} (dvakrat, da se ustvari kazalo) ali pa mapo naložimo v Overleaf.
+Nato v mapi Pod-lipo odpremo datoteko index.html v spletnem brskalniku. Strežnik ni potreben, ker je stran statična.
 
-% ---------------------------------------------------------------
 \section{Navodila za uporabo}
 
-\subsection{Premikanje po strani}
+Na vrhu vsake strani je navigacija. S klikom na logotip se obiskovalec vrne na začetno stran, z gumbom Prijava pa odpre stran za prijavo.
 
-Na vrhu vsake strani je glava z navigacijo (slika~\ref{fig:index}). S klikom na logotip \textit{Pod Lipo} se obiskovalec z katere koli strani vrne na začetno stran z izdelki. Z gumbom \textit{Prijava} odpre stran za prijavo in registracijo. Povezave \textit{Izdelki} in \textit{Kontakt} ter gumba \textit{Jezik} in \textit{Košarica} so pripravljeni za prihodnje strani in v trenutni različici še ne odprejo nove vsebine. Ob prehodu z miško se povezave obarvajo zeleno, gumbi pa potemnijo, kar obiskovalcu pokaže, da so klikljivi.
+Na začetni strani (slika \ref{fig:index}) so prikazani čaji s sliko, imenom in ceno. Na vrhu je iskalnik, kjer obiskovalec vpiše iskani pojem ter izbere kategorijo in namen. Z gumbom Podrobnosti odpre opis čaja, z gumbom V košarico pa ga doda v košarico.
 
-\subsection{Pregled izdelkov}
-
-Začetna stran (slika~\ref{fig:index}) prikazuje katalog izdelkov. V zgornji iskalni vrstici obiskovalec vpiše iskalni pojem ter izbere kategorijo in namen izdelka, nato klikne \textit{Iskanje}. Pod iskalno vrstico so kartice izdelkov s sliko, imenom in ceno. S klikom na \textit{Podrobnosti} se odpre stran z opisom izdelka, z gumbom \textit{V košarico} pa obiskovalec izdelek doda v košarico.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{index.png}
-  \caption{Začetna stran \textit{Izdelki} (\dat{index.html}) z navigacijo, iskalno vrstico in karticami izdelkov.}
-  \label{fig:index}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{slike/index.png}
+    \caption{Začetna stran z izdelki.}
+    \label{fig:index}
 \end{figure}
 
-\subsection{Podrobnosti izdelka}
+Na strani s podrobnostmi (slika \ref{fig:podrobnosti}) obiskovalec vidi sliko, ceno, sestavo, uporabo in količino čaja. Izbere lahko število kosov in čaj doda v košarico. Spodaj so ocene in mnenja drugih kupcev, z obrazcem Napiši mnenje pa lahko obiskovalec odda svojo oceno in mnenje.
 
-Na strani s podrobnostmi (slika~\ref{fig:podrobnosti}) obiskovalec vidi večjo sliko izdelka, ceno, sestavo, način uporabe in količino v pakiranju. V polje ob gumbu \textit{V košarico} vpiše želeno število kosov in izdelek doda v košarico. V razdelku \textit{Ocene in mnenja} sta prikazani povprečna ocena (zvezdice) in mnenja drugih kupcev. Svoje mnenje obiskovalec odda tako, da v obrazcu \textit{Napiši mnenje} izbere oceno od 1 do 5, vpiše ime in besedilo mnenja ter klikne \textit{Oddaj mnenje}. S povezavo \textit{$\leftarrow$ Nazaj na izdelke} se vrne na katalog.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{podrobnosti.png}
-  \caption{Stran \textit{Podrobnosti izdelka} (\dat{podrobnosti.html}) za izdelek Praznični čaj z ocenami in obrazcem za mnenje.}
-  \label{fig:podrobnosti}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{slike/podrobnosti.png}
+    \caption{Stran s podrobnostmi čaja.}
+    \label{fig:podrobnosti}
 \end{figure}
 
-\subsection{Prijava, registracija in pregled naročil}
+Na strani za prijavo (slika \ref{fig:prijava}) obiskovalec vpiše e-pošto in geslo. Če še nima računa, klikne Registrirajte se in izpolni obrazec za registracijo (slika \ref{fig:registracija}). Pod obrazcem je tabela Moja naročila s pregledom naročil.
 
-Po kliku na gumb \textit{Prijava} se odpre stran s prijavnim obrazcem (slika~\ref{fig:prijava}). Registriran uporabnik vpiše e-poštni naslov in geslo ter klikne \textit{Prijava}. Nov uporabnik klikne \textit{Registrirajte se}, nakar se namesto prijavnega obrazca prikaže obrazec za registracijo (slika~\ref{fig:registracija}), v katerega vpiše ime in priimek, e-poštni naslov in geslo ter klikne \textit{Registracija}. Z gumbom \textit{Prijavite se} se vrne na prijavni obrazec. Vsa polja so obvezna; brskalnik ne dovoli oddaje obrazca, če je katero polje prazno ali e-poštni naslov ni veljaven.
-
-Pod obrazcem je preglednica \textit{Moja naročila}, v kateri uporabnik vidi številko, datum, znesek in status svojih naročil.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{prijava.png}
-  \caption{Stran \textit{Prijava} (\dat{prijava.html}) s prijavnim obrazcem in preglednico naročil.}
-  \label{fig:prijava}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{slike/prijava.png}
+    \caption{Stran za prijavo in pregled naročil.}
+    \label{fig:prijava}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{registracija.png}
-  \caption{Obrazec za registracijo, ki se prikaže po kliku na gumb \textit{Registrirajte se}.}
-  \label{fig:registracija}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{slike/registracija.png}
+    \caption{Obrazec za registracijo.}
+    \label{fig:registracija}
 \end{figure}
+
+Stran je statična, zato se podatki iz obrazcev (prijava, registracija, mnenja) še ne shranjujejo.
 
 \end{document}
