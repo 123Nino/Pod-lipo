@@ -98,15 +98,15 @@ img{
     height: auto;
 }
 .slikaTd {
-    vertical-align: top;  /* image starts at the top of the row */
+    vertical-align: top;
 }
 .slikaI {
-    margin-right: 10%;    /* gap between image and text */
+    margin-right: 10%; 
 }
 .slikaI img {
     display: block;
     width: 100%;
-    height: auto;         /* full image, natural proportions; row grows to fit it */
+    height: auto;
 }
 .ime {
     margin: 0 0 8px 0;
