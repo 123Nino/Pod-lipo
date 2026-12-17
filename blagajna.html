@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blagajna</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <ul class="navbar">
+        <li></li>
+        <li><a href="index.html"><img src="logo.png" alt="Pod Lipo" class="logo"></a></li>
+        <li class="right-start"><a href="#izdelki"><u>Izdelki</u></a></li>
+        <li><a href="#kontact"><u>Kontact</u></a></li>
+        <li><a href="#jezik"><button>Jezik</button></a></li>
+        <li><a href="prijava.html"><button>Prijva</button></a></li>
+        <li><a href="kosarica.html"><button>Košarica</button></a></li>
+    </ul>
+    <div class="content">
+        <h1>Blagajna</h1>
+        <div class="blagajna-vsebina">
+            <form class="blagajna-obrazec" onsubmit="oddajNarocilo(); return false;">
+                <div class="blagajna-okvir">
+                    <h4>Podatki za dostavo</h4>
+                    <label for="ime">Ime in priimek</label>
+                    <input type="text" id="ime" name="ime" placeholder="Ime Priimek" required>
+                    <label for="email">E-pošta</label>
+                    <input type="email" id="email" name="email" placeholder="ime@primer.si" required>
+                    <label for="naslov">Naslov</label>
+                    <input type="text" id="naslov" name="naslov" placeholder="Ulica in hišna številka" required>
+                    <div class="blagajna-vrstica">
+                        <div style="width: 30%;">
+                            <label for="posta">Poštna številka</label>
+                            <input type="text" id="posta" name="posta" placeholder="1000" required>
+                        </div>
+                        <div style="width: 70%;">
+                            <label for="kraj">Kraj</label>
+                            <input type="text" id="kraj" name="kraj" placeholder="Kraj" required>
+                        </div>
+                    </div>
+                    <label for="drzava">Država</label>
+                    <select id="drzava" name="drzava">
+                        <option value="SI">Slovenija</option>
+                        <option value="HR">Hrvaška</option>
+                        <option value="AT">Avstrija</option>
+                        <option value="IT">Italija</option>
+                    </select>
+                </div>
+
+                <div class="blagajna-okvir">
+                    <h4>Način plačila</h4>
+                    <label><input type="radio" name="placilo" value="povzetje" onclick="pokaziKartico()"> Po povzetju</label>
+                    <label><input type="radio" name="placilo" value="kartica" id="kartica" onclick="pokaziKartico()" checked> Plačilna kartica</label>
+                    <label><input type="radio" name="placilo" value="predracun" onclick="pokaziKartico()"> Predračun</label>
+                </div>
+
+                <div class="blagajna-okvir" id="podatki-kartice">
+                    <h4>Podatki kartice</h4>
+                    <label for="ime-kartica">Ime in priimek</label>
+                    <input type="text" id="ime-kartica" name="ime-kartica" placeholder="Ime Priimek">
+                    <label for="stevilka">Številka kartice</label>
+                    <input type="text" id="stevilka" name="stevilka" placeholder="Številka kartice">
+                    <div class="blagajna-vrstica">
+                        <div style="width: 50%;">
+                            <label for="datum">Datum poteka veljavnosti</label>
+                            <input type="text" id="datum" name="datum" placeholder="MM/LL">
+                        </div>
+                        <div style="width: 50%;">
+                            <label for="koda">Varnostna koda</label>
+                            <input type="text" id="koda" name="koda" placeholder="Varnostna koda">
+                        </div>
+                    </div>
+                </div>
+
+                <label for="sporocilo">Sporočilo prodajalcu (neobvezno)</label>
+                <textarea id="sporocilo" name="sporocilo" rows="4" placeholder="Sporočilo"></textarea>
+
+                <p id="oddano" style="display: none;"><b>Hvala! Vaše naročilo je oddano.</b></p>
+
+                <div class="kosarica-gumbi">
+                    <button type="button" class="btn nadaljuj" onclick="document.location='kosarica.html'">← Nazaj v košarico</button>
+                    <button type="submit" class="oddaj blagajna">Oddaj naročilo</button>
+                </div>
+            </form>
+
+            <div class="povzetek">
+                <h4>Povzetek</h4>
+                <div class="povzetek-vrstica"><span>Praznični čaj × 1</span><span>1,70€</span></div>
+                <div class="povzetek-vrstica"><span>Dostava</span><span>Brezplačno</span></div>
+                <hr>
+                <div class="povzetek-vrstica"><b>Skupaj</b><b>1,70€</b></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function pokaziKartico() {
+            if (document.getElementById('kartica').checked) {
+                document.getElementById('podatki-kartice').style.display = 'block';
+            } else {
+                document.getElementById('podatki-kartice').style.display = 'none';
+            }
+        }
+
+        function oddajNarocilo() {
+            document.getElementById('oddano').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
