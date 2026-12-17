@@ -3,6 +3,22 @@ body{
 
     font-family: Arial, Helvetica, sans-serif;
 }
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea{
+    box-sizing: border-box;
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #333;
+    font-family: inherit;
+    font-size: 14px;
+}
+textarea{
+    resize: vertical;
+}
 .navbar {
     list-style-type: none;
     margin: 0;
@@ -178,15 +194,9 @@ img{
 }
 .napisi-mnenje select{
     width: 200px;
-    padding: 6px;
-    border: 1px solid #333;
 }
 .napisi-mnenje textarea{
     width: 60%;
-    padding: 8px;
-    border: 1px solid #333;
-    font-family: inherit;
-    resize: vertical;
 }
 .oddaj{
     margin-top: 8px;
@@ -199,4 +209,82 @@ img{
 }
 .oddaj:hover{
     background: #333;
+}
+
+.kosarica-izdelek{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #333;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+.kosarica-izdelek img{
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+}
+.kosarica-ime{
+    margin-right: auto;
+}
+.kosarica-izdelek input{
+    width: 60px;
+}
+.kosarica-izdelek .btn{
+    width: auto;
+    margin-bottom: 0;
+    padding: 10px 30px;
+}
+.skupaj{
+    text-align: right;
+}
+.kosarica-gumbi{
+    display: flex;
+    justify-content: space-between;
+}
+.kosarica-gumbi .btn{
+    width: auto;
+    padding: 10px 30px;
+}
+.blagajna{
+    width: 25%;
+}
+
+.blagajna-vsebina{
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+.blagajna-obrazec{
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.blagajna-okvir{
+    border: 1px solid #333;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.blagajna-okvir h4{
+    margin: 0 0 4px 0;
+}
+.blagajna-vrstica{
+    display: flex;
+    gap: 10px;
+}
+.povzetek{
+    width: 25%;
+    border: 1px solid #333;
+    padding: 10px;
+}
+.povzetek h4{
+    margin: 0 0 8px 0;
+}
+.povzetek-vrstica{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
 }
